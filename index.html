@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #020617;
+    color: #e2e8f0;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(2,6,23,0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    z-index: 1000;
+}
+
+nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* Header */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    text-align: center;
+}
+
+header img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #38bdf8;
+    object-fit: cover;
+}
+
+header h1 {
+    margin-top: 15px;
+    font-size: 28px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+/* Section */
+section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 80px 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    border-left: 4px solid #38bdf8;
+    padding-left: 10px;
+}
+
+/* Skills */
+.skills span {
+    display: inline-block;
+    background: #0f172a;
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 8px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 10px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#gallery">Gallery</a>
+</nav>
+
+<!-- Header -->
+<header id="home">
+    <img src="profile.jpg">
+    <h1>นายสหรัฐ ค้ำคูณ (สกาย)</h1>
+    <p>Travel | Tech | Lifestyle</p>
+</header>
+
+<!-- About -->
+<section id="about">
+    <h2>เกี่ยวกับฉัน</h2>
+    <p>สวัสดีครับ ผมชื่อสกาย เป็นคนที่ชอบท่องเที่ยว ถ่ายรูป และสนใจด้านเทคโนโลยี 
+    การได้ออกไปเห็นโลกใหม่ ๆ ทำให้ผมได้เรียนรู้และพัฒนาตัวเองอยู่เสมอ</p>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>ทักษะ</h2>
+    <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>Computer</span>
+        <span>Photography</span>
+    </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+    <h2>การท่องเที่ยว</h2>
+    <div class="gallery">
+        <img src="travel1.jpg" onclick="openLightbox(this.src)">
+        <img src="travel2.jpg" onclick="openLightbox(this.src)">
+        <img src="travel3.jpg" onclick="openLightbox(this.src)">
+        <img src="travel4.jpg" onclick="openLightbox(this.src)">
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img">
+</div>
+
+<footer>
+    © 2026 Sky Portfolio
+</footer>
+
+<script>
+function openLightbox(src) {
+    document.getElementById("lightbox").classList.add("active");
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
